@@ -64,6 +64,122 @@ namespace Phase2Day1
             Console.WriteLine($"Machine Configured with Speed: {speed} RPM, Tool Type: {tooltype}, Axis: {axis}");
         }
 
+        // Task 9 - overloaded method with int and double parameters
+        static void CutMaterial(int length)
+        {
+            Console.WriteLine($"Cutting material to length: {length} cm");
+        }
+        static void CutMaterial(double length)
+        {
+            Console.WriteLine($"Cutting material to length: {length} cm");
+        }
+
+        // Task 10 - required parameter and default parameter
+        static void AssemblyPart(int partID, bool autoSet = true, double pressure = 5.0)
+        {
+            Console.WriteLine($"Assembling Part ID: {partID}, AutoSet: {autoSet}, Pressure: {pressure} PSI");
+        }
+
+        // Task 11 - method returning boolean value
+        static bool PassTolerance(double measurement)
+        {
+            return (measurement > 9.9 && measurement < 10.1);
+        }
+
+        // Task 12 - method into method
+        static int CalculateTolerance(int value)
+        {
+            Console.WriteLine("Value received in MethodA: " + value);
+            return value * 2;
+        }
+
+        static int CheckTolerance(int tolValue)
+        {            
+            return tolValue;
+        }
+
+        // Task 13 - method with different parameter types
+        static void CalculateStress()
+        {
+            Console.WriteLine("Calculating Stress...");
+        }
+
+        static void CalculateStress(int force, int area)
+        {
+            int stress = force / area;
+            Console.WriteLine($"Calculated Stress: {stress} Pa");
+        }
+
+        static void CalculateStress(string material, double area)
+        {
+            
+            Console.WriteLine($"Calculating Stress for {material} with area {area} cm^2");
+        }
+
+        // Task 14 - return invoice with material and quantity
+        static string GenerateInvoice(string material, int quantity)
+        {
+            double pricePerUnit = 10.0; // Example price
+            double total = pricePerUnit * quantity;
+            return $"Invoice: {quantity} units of {material} at {pricePerUnit} each. Total: {total}";
+        }
+
+        // Task 15 - method into method with return value
+        static int FabircatePart()
+        {
+            Console.WriteLine(" Enter Fabricating Part ID: ");
+            int partID = Convert.ToInt32(Console.ReadLine());
+            return partID * 10; // Example fabrication time in minutes
+        }
+
+        static void TestPart(int partID)
+        {
+            partID = FabircatePart();
+            Console.WriteLine($"Fabrication Time: {partID} minutes");
+        }
+
+        // Task 16 - method with overloading and default parameter
+        static void ProcessData(int id, string mode = "Fast")
+        {
+            id = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine($"Processing data for ID: {id} in {mode} mode");
+        }
+
+        static void ProcessData(double reading)
+        {
+            Console.WriteLine($"Processing data with reading: {reading}");
+        }
+
+        // Task 17 - 
+        static void TightenBolt(double currentTorque)
+        {
+            if (currentTorque >= 50)
+            {
+                return;
+            }
+            Console.WriteLine("Current torque: " + currentTorque);
+            TightenBolt(currentTorque + 5.8);
+        }
+
+        // Task 18 - for start main program
+        static void StartSystem()
+        {
+            Console.WriteLine("System Starting...");
+        }
+        static void ProcessData(int id)
+        {
+            Console.WriteLine($"Processing data for ID: {id} in default mode");
+        }
+
+        static void ProcessData (string id)
+        {
+            Console.WriteLine($"Processing data for ID: {id} in string mode");
+        }
+
+        static void LogResult(string status = "Complete", int id = 0)
+        {
+            Console.WriteLine($"Result: {id} - {status}");
+        }
 
         static void Main(string[] args)
         {
@@ -93,6 +209,34 @@ namespace Phase2Day1
 
             ConfigureMachine(tooltype: "Drill", speed: 150, axis: "X");
 
+            CutMaterial(25);
+            CutMaterial(25.5);
+
+            AssemblyPart(101);
+
+            PassTolerance(10.05);
+
+            int resultoTolrn = CheckTolerance(CalculateTolerance(10));
+
+            CalculateStress();
+            CalculateStress(100, 50);
+            CalculateStress("Steel", 200.0);
+
+            string invoice = GenerateInvoice("Aluminum", 5);
+            Console.WriteLine(invoice);
+
+            TestPart(3);
+
+            ProcessData(108);        // Calls the int version with default mode
+            ProcessData(45.6);       // Calls the double version
+            ProcessData(200, "SLOW"); // Calls the int version with explicit mode
+
+            TightenBolt(2);
+
+                StartSystem();
+                ProcessData(123);        // Calls the int version with default mode
+                ProcessData("ABC123");  // Calls the string version
+                LogResult("Success", 123);
         }
     }
 }
