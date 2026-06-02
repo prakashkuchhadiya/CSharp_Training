@@ -136,6 +136,53 @@ namespace Phase2Day2
             }
         }
 
+        //H5
+        class ThermalChamber
+        {
+            private double temp;
+            public double temperature(double temperature)
+            {
+                temp = temperature;
+                return temp;
+            }
+        }
+
+        // H6
+        class Belts
+        {
+            public void activate()
+            {
+                Console.WriteLine("Belts activated");
+            }
+        }
+
+        class RobotArm
+        {
+            private Belts system;
+            public RobotArm(Belts beltsSytm)
+            {
+                system = beltsSytm;
+                system.activate();
+            }
+        }
+
+        // H7       
+        class ActuatorFinder
+        {
+            public static Actuator FindMaxStroke(Actuator[] actuators)
+            {
+                // Example logic to find the actuator with the longest stroke
+                Actuator longActr = actuators[0]; // Assume the first one is the longest for this example
+                foreach (Actuator actr in actuators)
+                {
+                    if(actr.strokeLength > longActr.strokeLength)
+                    {
+                        longActr = actr;
+                    }
+                }
+                return longActr;
+            }
+        }
 
         // Main method
         static void Main(string[] args)
@@ -196,7 +243,43 @@ namespace Phase2Day2
             fastner.CalculateTorque(5, 10);
             fastner1.CalculateTorque(3, 7);
 
-            // H
+            // H5
+            ThermalChamber chamber = new ThermalChamber();
+            double currentTemp = chamber.temperature(25.5);
+
+            // H6            
+            Belts beltSystem = new Belts();
+            RobotArm robotArm = new RobotArm(beltSystem);
+
+            // H7
+            Actuator[] actuators = { new Actuator(10), new Actuator(20), new Actuator(300) };
+            Actuator longestActr = ActuatorFinder.FindMaxStroke(actuators);
+            Console.WriteLine($"Longest Actuator Stroke: {longestActr.strokeLength}");
+
+            // Task 1 Problem Solving - Sum of load
+            ProblemSolving sumationLoad = new ProblemSolving();
+            int[] load = { 10, 20, 30, 40 };
+            int totalLoad = sumationLoad.FindSum(load);
+            Console.WriteLine($"Total Load: {totalLoad}");
+
+            // Task 2 Problem Solving - Fibonacci
+            ProblemSolving fibo = new ProblemSolving();
+            fibo.Fibonacci(10);
+
+            // Task 3 - Material Resonance Prime Numbers
+            ProblemSolving isPrime = new ProblemSolving();
+            bool primeResult = isPrime.IsPrime(21);
+            Console.WriteLine($"Is 21 a prime number? {primeResult}");
+
+            // Task 4 - Factorial
+            ProblemSolving factorial = new ProblemSolving();
+            int factResult = factorial.Factorial(5);
+            Console.WriteLine($"Factorial of 5: {factResult}");
+
+            // Task 5 - Palindrome Checker
+            ProblemSolving palindrome = new ProblemSolving();
+            bool palindromeResult = palindrome.IsPalindrome("madam");
+            Console.WriteLine($"Is 'madam' a palindrome? {palindromeResult}");
         }
     }
 }
