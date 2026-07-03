@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Phase2Day3", "Phase2Day3\Ph
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Practice", "Practice\Practice.csproj", "{8CB20822-ABBA-4CFE-AFFD-02A30AECCAEE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RevitMiniProject", "RevitMiniProject\RevitMiniProject.csproj", "{E48FEE6C-F0DD-40D9-853F-FCD25BC56F60}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,10 @@ Global
 		{8CB20822-ABBA-4CFE-AFFD-02A30AECCAEE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8CB20822-ABBA-4CFE-AFFD-02A30AECCAEE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8CB20822-ABBA-4CFE-AFFD-02A30AECCAEE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E48FEE6C-F0DD-40D9-853F-FCD25BC56F60}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E48FEE6C-F0DD-40D9-853F-FCD25BC56F60}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E48FEE6C-F0DD-40D9-853F-FCD25BC56F60}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E48FEE6C-F0DD-40D9-853F-FCD25BC56F60}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
