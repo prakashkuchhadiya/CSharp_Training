@@ -8,10 +8,10 @@ namespace AutoCADMiniProject
 
         public void CreateLayer(string name, string color)
         {
-            layer = new Layer();
+            layer = new Layer(); // Reference to the Layer class
 
             layer.Name = name;
-            layer.Color = color;
+            layer.Color = Layer.LayerColor.Red;
             layer.IsFrozen = false;
             layer.IsLocked = false;
         }

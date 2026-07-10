@@ -134,13 +134,14 @@ namespace RevitMiniProject
                 return;
             }
 
-            StreamReader reader = new StreamReader(filePath);
+            StreamReader reader = new StreamReader(filePath); // SR open the file for reading
 
             count = 0;
 
-            while (!reader.EndOfStream)
+            while (!reader.EndOfStream) // endofstream is a property that returns true
+                                        // if the end of the stream has been reached
             {
-                string line = reader.ReadLine();
+                string line = reader.ReadLine(); // read line from the file
 
                 string[] data = line.Split(',');
 
@@ -154,7 +155,7 @@ namespace RevitMiniProject
                 count++;
             }
 
-            reader.Close();
+            reader.Close(); // close the file
         }
     }
 }
